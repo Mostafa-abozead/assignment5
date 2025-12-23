@@ -1,0 +1,92 @@
+@startuml Refactored_Class_Diagram
+title Refactored Class Diagram - After Applying All 8 Refactorings
+
+class ReportGenerator {
+  - String reportType
+  - String rawData
+  + ReportGenerator(String, String)
+  + String generateReport()
+  - boolean isValidData()
+  - String processRawData()
+  - ReportFormatter getReportFormatter()
+  - String buildReport(ReportFormatter, String)
+  + String getReportType()
+  + void setReportType(String)
+  + String getRawData()
+  + void setRawData(String)
+}
+
+class DataProcessor {
+  + {static} String processData(String)
+}
+
+interface ReportFormatter {
+  + String formatReport(String)
+  + String getHeader()
+}
+
+class PdfReportFormatter {
+  + String getHeader()
+  + String formatReport(String)
+  - String formatPdfBody(String)
+}
+
+class CsvReportFormatter {
+  + String getHeader()
+  + String formatReport(String)
+  - String formatCsvBody(String)
+}
+
+class ReportFormatterFactory {
+  + {static} ReportFormatter getFormatter(String)
+}
+
+class ReportConstants {
+  + {static} String REPORT_TYPE_PDF
+  + {static} String REPORT_TYPE_CSV
+  + {static} String DEFAULT_FOOTER
+  + {static} String ERROR_NO_DATA
+  + {static} String ERROR_UNSUPPORTED_TYPE
+  + {static} String PDF_HEADER
+  + {static} String CSV_HEADER
+}
+
+ReportGenerator ..> DataProcessor : uses
+ReportGenerator ..> ReportFormatterFactory : uses
+ReportGenerator ..> ReportConstants : uses
+ReportFormatterFactory ..> ReportFormatter : creates
+ReportFormatterFactory ..> ReportConstants : uses
+PdfReportFormatter ..|> ReportFormatter : implements
+CsvReportFormatter ..|> ReportFormatter : implements
+PdfReportFormatter ..> ReportConstants : uses
+CsvReportFormatter ..> ReportConstants : uses
+
+note right of ReportGenerator
+  Refactorings Applied:
+  1. Extract Method
+  6. Encapsulate Field
+  8. Self Encapsulate Field
+  5. Remove Unused Code
+end note
+
+note right of ReportFormatter
+  Refactorings Applied:
+  4. Extract Interface
+  2. Replace Conditional
+     with Polymorphism
+end note
+
+note right of PdfReportFormatter
+  Refactorings Applied:
+  3. Move Method/Class
+  2. Replace Conditional
+     with Polymorphism
+end note
+
+note right of ReportConstants
+  Refactorings Applied:
+  7. Replace Magic Number
+     with Symbolic Constant
+end note
+
+@enduml

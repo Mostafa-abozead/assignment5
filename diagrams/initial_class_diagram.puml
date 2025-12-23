@@ -1,0 +1,29 @@
+@startuml Initial_Class_Diagram
+title Initial Class Diagram - Before Refactoring
+
+class ReportGenerator {
+  - String reportType
+  - String rawData
+  + {static} String DEFAULT_FOOTER
+  + ReportGenerator(String, String)
+  + String generateReport()
+  + void printStatus()
+}
+
+class DataProcessor {
+  + {static} String processData(String)
+}
+
+ReportGenerator ..> DataProcessor : uses
+
+note right of ReportGenerator
+  Design Smells:
+  - Long Method (generateReport)
+  - Conditional Complexity
+  - Large Class
+  - Dead Code (printStatus)
+  - Exposed Fields
+  - Magic Strings
+end note
+
+@enduml
